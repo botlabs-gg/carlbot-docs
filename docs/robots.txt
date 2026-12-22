@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Every page is also served as plain markdown (e.g. https://docs.carl.gg/roles.md).
+# Index for AI assistants: https://docs.carl.gg/llms.txt
