@@ -2,7 +2,7 @@
 
 Tags are basically custom commands that can be called using their names after Carl-bot's prefix. So, if you have created a tag named **test** which has the content `Hello World` then you can use `!test` to make the bot reply `Hello World`.
 
-![Create Tag](_images/tag_create.png)
+![The carl.gg dashboard Tags page with the Create tag dialog open, showing the Name and Content fields, the Restricted and NSFW toggles, the Show embed builder button and the Create button.](_images/tag_create.png)
 
 ?> Tags can get complicated, check out [Advanced Usage](#advanced-usage) for a more thorough explanation of Tagscript.
 
@@ -14,55 +14,60 @@ Tags are basically custom commands that can be called using their names after Ca
 
 | Name                                                                             | Example                                         | Usage                                                                                                                                                                                           |
 | -------------------------------------------------------------------------------- | ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **tag create** \<name> \<content>                                                | `/tag create test hello`                        | Creates a tag/custom command. Commands can then be used with just the prefix.                                                                                                                   |
+| **tag create** \<name> \<content>                                                | `/tag create test hello`                        | Creates a tag/custom command. Commands can then be used with just the prefix. Tag names must be a single word of up to 50 characters. Type `\n` in the content to add a line break. |
 | **tag remove** \<name>                                                           | `/tag remove test`                              | Removes a tag.                                                                                                                                                                                  |
 | **tag procreate** \<name> \<content>                                             | `/tag procreate test https://pastebin.com/1234` | Use this command for creating tags whose content length is more than 2000 characters, using Pastebin.                                                                                           |
 | **tag append** \<name> \<content>                                                | `/tag append test world`                        | Appends content to an already existing tag.                                                                                                                                                     |
 | **tag alias** \<point> \<name>                                                   | `/tag alias testing test`                       | Creates an alias for an already existing tag so you can call it with either of the names. Changes to the existing tag will update its aliases.                                                  |
-| **tag raw** \<name>                                                              | `/tag raw test`                                 | Retrieves a tag with its markdown (bold, italic, tagscript etc.) removed.                                                                                                                       |
+| **tag raw** \<name>                                                              | `/tag raw test`                                 | Retrieves a tag's source with markdown characters escaped, so bold, italics and tagscript show as typed. Tags longer than 2000 characters are returned as a carl.gg share link instead.                                                                                                                       |
 | **tag edit** \<name> \<content>                                                  | `/tag edit test bye world`                      | Edits the content of an already existing tag.                                                                                                                                                   |
 | **tag nsfw** \<name><br><span class="user-permissions">Manage Server</span>      | `/tag nsfw test`                                | Restricts the tag so that it can only be used in channels marked as NSFW.                                                                                                                       |
-| **tag restrict** \<name>                                                         | `/tag restrict test`                            | This will make the bot post the content in the bot-channel and ping the author upon being used.                                                                                                 |
+| **tag restrict** \<name><br><span class="user-permissions">Manage Server</span> | `/tag restrict test` | Toggles restricted mode. When a non-mod uses a restricted tag, the output is posted in the server's bot channel (if one is set) and the user is pinged if they used it elsewhere. |
 | **tag info** \<name>                                                             | `/tag info test`                                | Shows some stats collected about the tag, uses, creation date, last update, owner, etc.                                                                                                         |
-| **tag ownership** \<status>                                                      | `/tag ownership enable`                         | With this enabled (disabled by default) tags are 'owned' meaning that unless you're a mod, you can't edit, append or delete other people's tags. You can still create aliases to people's tags. |
+| **tag ownership** \<status><br><span class="user-permissions">Manage Server</span> | `/tag ownership enable`                         | With this enabled (disabled by default) tags are 'owned' meaning that unless you're a mod, you can't edit, append or delete other people's tags. You can still create aliases to people's tags. |
 | **tag modonly** \<status><br><span class="user-permissions">Manage Server</span> | `/tag modonly enable`                           | With this enabled, only mods can manage tags, non-mods can still use them.                                                                                                                      |
-| **tag claim** \<name>                                                            | `/tag claim test`                               | Claims a tag from a member who has left the server, only relevant if ownership is enabled.                                                                                                      |
-| **tag replace** \<name> \<from_text> \<to_text>                                  | `/tag replace test world universe`              | Replaces every occurance of `from_text` with `to_text` in an already existing tag.                                                                                                              |
-| **tag list** [member]                                                            | `/tag list`                                     | Lists all of the tags on the server or by a specific member.                                                                                                                                    |
+| **tag claim** \<name>                                                            | `/tag claim test`                               | Claims a tag whose owner has left the server. While ownership is enabled, only members with Manage Server can claim tags.                                                                                                      |
+| **tag replace** \<name> \<from_text> \<to_text><br><span class="user-permissions">Manage Server</span> | `/tag replace test world universe`              | Replaces every occurrence of `from_text` with `to_text` in an already existing tag.                                                                                                              |
+| **tag list** [member]                                                            | `/tag list`                                     | Sends you a DM listing all of the tags on the server, or only those owned by a specific member.                                                                                                                                    |
 | **tag share** \<name><br><span class="user-permissions">Manage Server</span>     | `/tag share test`                               | Creates a shareable link of a tag so that other users can import it to their servers.                                                                                                           |
 | **tag unshare** \<name><br><span class="user-permissions">Manage Server</span>   | `/tag unshare picross`                          | Unshare a specific publicly shared tag. Already created share link will not work once you unshare a tag.                                                                                        |
-| **tag unshareall**<br><span class="user-permissions">Manage Server</span>        | `/tag unshareall`                               | Unshare all publicly shared tags.                                                                                                                                                               |
+| **tag unshare_all**<br><span class="user-permissions">Manage Server</span> | `/tag unshare_all` | Unshare all publicly shared tags. |
+| **tag prompt**<br><span class="user-permissions">Manage Server</span> | `/tag prompt` | With this disabled (enabled by default), it will default to editing the tag when you try to create an already existing tag. |
+| **tag search** \<query> | `/tag search test` | Searches the server's tags by name. The query must be at least 3 characters. Type a result's number to use that tag. |
 
 <!-- tab:Mention Commands -->
 
 | Name                                                                                       | Example                                           | Usage                                                                                                                                                                                           |
 | ------------------------------------------------------------------------------------------ | ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **tag** [create\|add\|+] \<name> \<content>                                                | `@Carl-bot tag + test hello`                      | Creates a tag/custom command. Commands can then be used with just the prefix.                                                                                                                   |
+| **tag** [create\|add\|+] \<name> \<content>                                                | `@Carl-bot tag + test hello`                      | Creates a tag/custom command. Commands can then be used with just the prefix. Tag names can be up to 50 characters.                                                                                                                   |
 | **tag** [delete\|del\|remove\|-] \<name>                                                   | `@Carl-bot tag - test`                            | Removes a tag.                                                                                                                                                                                  |
 | **tag ++** \<name> \<pastebin_link>                                                        | `@Carl-bot tag ++ test https://pastebin.com/1234` | Use this command for creating tags whose content length is more than 2000 characters, using Pastebin.                                                                                           |
 | **tag** [+=\|append] \<name> \<content>                                                    | `@Carl-bot tag += test world`                     | Appends content to an already existing tag.                                                                                                                                                     |
 | **tag** [a\|alias] \<new> \<existing>                                                      | `@Carl-bot tag alias testing test`                | Creates an alias for an already existing tag so you can call it with either of the names. Changes to the existing tag will update its aliases.                                                  |
-| **tag raw** \<name>                                                                        | `@Carl-bot tag raw test`                          | Retrieves a tag with its markdown (bold, italic, tagscript etc.) removed.                                                                                                                       |
-| **tag edit** \<name> \<content>                                                            | `@Carl-bot tag edit test bye world`               | Edits the content of an already existing tag.                                                                                                                                                   |
+| **tag raw** \<name>                                                                        | `@Carl-bot tag raw test`                          | Retrieves a tag's source with markdown characters escaped, so bold, italics and tagscript show as typed. Tags longer than 2000 characters are returned as a carl.gg share link instead.                                                                                                                       |
+| **tag** [edit\|update\|e] \<name> \<content> | `@Carl-bot tag edit test bye world`               | Edits the content of an already existing tag.                                                                                                                                                   |
 | **tag nsfw** \<name><br><span class="user-permissions">Manage Server</span>                | `@Carl-bot tag nsfw test`                         | Restricts the tag so that it can only be used in channels marked as NSFW.                                                                                                                       |
-| **tag restrict** \<name>                                                                   | `@Carl-bot tag restrict test`                     | This will make the bot post the content in the bot-channel and ping the author upon being used.                                                                                                 |
-| **tag info** \<name>                                                                       | `@Carl-bot tag info test`                         | Shows some stats collected about the tag, uses, creation date, last update, owner, etc.                                                                                                         |
-| **tag ownership** [enable\|disable]<br><span class="user-permissions">Manage Server</span> | `@Carl-bot tag ownership enable`                  | With this enabled (disabled by default) tags are 'owned' meaning that unless you're a mod, you can't edit, append or delete other people's tags. You can still create aliases to people's tags. |
+| **tag restrict** \<name><br><span class="user-permissions">Manage Server</span> | `@Carl-bot tag restrict test` | Toggles restricted mode. When a non-mod uses a restricted tag, the output is posted in the server's bot channel (if one is set) and the user is pinged if they used it elsewhere. |
+| **tag** [info\|owner] \<name> | `@Carl-bot tag info test`                         | Shows some stats collected about the tag, uses, creation date, last update, owner, etc.                                                                                                         |
+| **tag** [ownership\|own] [enable\|disable]<br><span class="user-permissions">Manage Server</span> | `@Carl-bot tag ownership enable`                  | With this enabled (disabled by default) tags are 'owned' meaning that unless you're a mod, you can't edit, append or delete other people's tags. You can still create aliases to people's tags. |
 | **tag modonly** [enable\|disable]<br><span class="user-permissions">Manage Server</span>   | `@Carl-bot tag modonly enable`                    | With this enabled, only mods can manage tags, non-mods can still use them.                                                                                                                      |
 | **tag prompt**<br><span class="user-permissions">Manage Server</span>                      | `@Carl-bot tag prompt`                            | With this disabled (enabled by default), it will default to editing the tag when you try to create an already existing tag.                                                                     |
-| **tag claim** \<name>                                                                      | `@Carl-bot tag claim test`                        | Claims a tag from a member who has left the server, only relevant if ownership is enabled.                                                                                                      |
-| **tag sub** \<name> \<from_text> \<to_text>                                                | `@Carl-bot tag sub test world universe`           | Replaces every occurance of `from_text` with `to_text` in an already existing tag.                                                                                                              |
-| [**commands**\|**taglist**]                                                                | `@Carl-bot taglist`                               | Lists all of the tags on the server.                                                                                                                                                            |
+| **tag claim** \<name>                                                                      | `@Carl-bot tag claim test`                        | Claims a tag whose owner has left the server. While ownership is enabled, only members with Manage Server can claim tags.                                                                                                      |
+| **tag** [sub\|replace\|s] \<name> \<from_text> \<to_text><br><span class="user-permissions">Manage Server</span> | `@Carl-bot tag sub test world universe`           | Replaces every occurrence of `from_text` with `to_text` in an already existing tag.                                                                                                              |
+| [**commands**\|**taglist**\|**tag list**] [member] | `@Carl-bot taglist` | Sends you a DM listing all of the tags on the server, or only those owned by a specific member. |
+| [**search**\|**tag search**] \<query> | `@Carl-bot tag search test` | Searches the server's tags by name. The query must be at least 3 characters. Type a result's number to use that tag. |
 | **tag share** \<name><br><span class="user-permissions">Manage Server</span>               | `@Carl-bot tag share test`                        | Creates a shareable link of a tag so that other users can import it to their servers.                                                                                                           |
 | **tag unshare** \<name><br><span class="user-permissions">Manage Server</span>             | `@Carl-bot tag unshare picross`                   | Unshare a specific publicly shared tag. Already created share link will not work once you unshare a tag.                                                                                        |
-| **tag unshareall**<br><span class="user-permissions">Manage Server</span>                  | `@Carl-bot tag unshareall`                        | Unshare all publicly shared tags.                                                                                                                                                               |
+| **tag unshare_all**<br><span class="user-permissions">Manage Server</span> | `@Carl-bot tag unshare_all` | Unshare all publicly shared tags. |
 
 <!-- tabs:end -->
+
+?> Only mods (members with the modrole or Manage Server) can create, edit or append to tags that contain command blocks or the `{override}` block. Tags are limited to 4 uses every 8 seconds per server.
 
 #### Importing Tags
 
 You can easily import a tag's share link. After navigating to the link, find the server selection dropdown menu in the lower right-hand corner, select your server and then click **Import**.
-![Import Tags](_images/import_tags.png ":size=75%")
+![A shared tag page on carl.gg showing the share link, the description, the tag name and content, with the server selection dropdown and Import button circled in the lower right corner.](_images/import_tags.png ":size=75%")
 
 ### Popular Tags
 
@@ -207,6 +212,8 @@ Tagscript comes with a few default variables. They are:
   Current Unix time, useful for math blocks. This only works in Tags.
 - `{uses}`<br>
   The number of times the tag has been used. This only works in Tags.
+- `{nsfw}` and `{restricted}`<br>
+  `True` or `False` depending on whether the tag is marked NSFW or restricted. These only work in Tags.
 - `{mention}`<br>
   Mentions the user of the tag
 - `{args}`<br>
@@ -228,7 +235,7 @@ The following Discord Objects are also default variables that are defined upon t
 - `{user}`<br>
   Nickname of the user that used the tag
 - `{target}`<br>
-  Similar to {user}, if the tag user mentions someone after the invocation, this variable is the mentioned user's nickname. If nobody is not mentioned, {target}=={user}.
+  Similar to {user}, if the tag user mentions someone after the invocation, this variable is the mentioned user's nickname. If nobody is mentioned, {target}=={user}.
 - `{server}`<br>
   The name of the server
 - `{channel}`<br>
@@ -250,7 +257,7 @@ Discord Object blocks contain certain properties. To access a Discord Object blo
 - `(joined_at)`: outputs the date the account joined the server in the format yyyy-mm-dd HH:MM:SS
 - `(color)`: the hexadecimal color code relating to the user's highest non-default role color (preceding '#' included).
 - `(name)`: their Discord account username, not their nickname.
-- `(proper)`: their username followed by their discriminator. username#0001
+- `(proper)`: their username, followed by their discriminator (username#0001) only if the account still has one.
 - `(roleids)`: a list of the role IDs for every role the user has, listed from lowest in the hierarchy to highest
 - `(position)`: their position in the role hierarchy. Position starts with 0 for @everyone at the bottom and increases by 1 for each role in the server going upwards.
 
@@ -258,12 +265,9 @@ Discord Object blocks contain certain properties. To access a Discord Object blo
 
 - `(icon)`: a link to the Server's icon
 - `(id)`: the Server's ID
-- `(owner)`: username#discrim format of the server owner
-- `(random)`: username#discrim format of a random member of the server
-- `(randomonline)`: username#discrim format of a random member who is online
-- `(randomoffline)`: username#discrim format of a random member who is offline
+- `(owner)`: username of the server owner (with #discrim if the account still has one)
+- `(random)`: username of a random member of the server (with #discrim if the account still has one)
 - `(members)`: number of members in the server
-- `(bots)`: number of bots in the server
 - `(humans)`: number of humans in the server
 - `(roles)`: number of roles in the server
 - `(channels)`: number of channels in the server
@@ -274,7 +278,7 @@ Discord Object blocks contain certain properties. To access a Discord Object blo
 - `(id)`: the channel's id
 - `(topic)`: the channel's topic
 - `(slowmode)`: the current slowmode delay
-- `(position)`: the channel's position. This is the order in which the channels were created, 0 being the first channel in the server.
+- `(position)`: the channel's position in the channel list, as reported by Discord.
 - `(mention)`: clickable link to the channel
 
 <!-- tabs:end -->
@@ -298,7 +302,9 @@ Action blocks change how the invocation, tag output, and command blocks containe
 <!-- tab:Silence -->
 
 - `{silence}`
-- `{silent}`<br>
+- `{silent}`
+- `{mute}`
+- `{hush}`<br>
   Silences the usual output of any command being used in a command block.
 
 <!-- tab:Override -->
@@ -316,12 +322,12 @@ Redirects the output of the tag and any command blocks unless otherwise specifie
 
 <!-- tab:DM -->
 
-`{dm}`<br>
+`{dm}` or `{pm}`<br>
 Redirects output as a direct message to the tag user. Tags cannot be used to direct message mentioned users.
 
 <!-- tab:Channel -->
 
-`{redirect:channel}`<br>
+`{redirect:channel}` or `{route:channel}`<br>
 Redirects output to the specified channel. The tag's creator needs to have send message permissions in the pointed channel.
 
 ?> The `channel` must either be valid a channel name, a channel id, or a mention formatted channel id like <#123456789>.
@@ -339,7 +345,7 @@ These blocks limit tag usage to users with or without roles, to only certain cha
 <!-- tab:Require -->
 
 `{require(message):channel,role}`<br>
-Limits the tag to executing ONLY when the user has a role listed or when used in a channel listed.
+Limits the tag to executing ONLY when the user has one of the listed roles and/or is in one of the listed channels. If you list both roles and channels, both conditions must be met.
 
 > **Example**<br> > `{require(you're not cool enough):Cool kids}` Word around the office is that `{user}` is kind of a big deal
 
@@ -367,7 +373,7 @@ React Blocks instruct Carl-bot to react to either the invocation or the output. 
 
 - `{react: :laughing: :fortnight:}`<br>
   Reacts with the emoji(s) listed to the tag's output message. Cannot react to command block output messages.
-- `{reactu: :laughing: :fortnight:}`<br>
+- `{reactu: :laughing: :fortnight:}` (also `{ureact:}`)<br>
   Reacts (upwards) with the emoji(s) listed to the tag's invocation or to the message containing the trigger word.
 
 Use a space to separate multiple emoji.
@@ -383,13 +389,16 @@ There are two types of command blocks: `{command}` and `{cmdAdmin}`. The former 
 
 - `{command:pick Pizza,Burgers,Takeout}`
 - `{cmd:echo {args}}`
-- `{c:role add {user(id)} Verified}`<br>
+- `{c:role add {user(id)} Verified}`
+- `{!:ping}`<br>
 
 ##### Command (Bot Permission Level)
 
 - `{cmdAdmin:role {user(id)} Verified}`<br>
 
 Executes the Carl-bot command in the payload. Block names are synonymous.
+
+!> Only mods (members with the modrole or Manage Server) can save a tag that contains a command block.
 
 ?> Tags are limited to using **one** command block per tag unless the server is marked as [Premium](https://carl.gg/get-premium).<br>
 Tags in Carl-bot premium servers can use **three** command blocks per tag.
@@ -400,10 +409,10 @@ Command blocks can also be used to rename a command or create an alias for it.
 
 > **Using Tags to Create Command Aliases**
 >
-> - `/tag create + whois {cmd:info {args}}`
-> - `/tag create + iam {cmd:rank {args}}`
-> - `/tag create + lb {c:leaderboard {args}}`
-> - `/tag create + sm {cmdAdmin:slowmode {rate} {per}}`
+> - `/tag create whois {cmd:info {args}}`
+> - `/tag create iam {cmd:rank {args}}`
+> - `/tag create lb {c:leaderboard {args}}`
+> - `/tag create sm {cmdAdmin:slowmode {args}}`
 
 #### Control Blocks
 
@@ -444,6 +453,8 @@ Evaluates to true if the number on the left side is less than the number on the 
 > **Examples**<br> > `1<=1` This would evaluate to true.<br> > `25<5` This would evaluate to false.
 
 <!-- tabs:end -->
+
+`>`, `>=`, `<` and `<=` only work with numbers. If either side isn't a number, the control block is left as plain text.
 
 If the boolean equation in the block's parameters evaluates as true, the control block will continue executing the payload. If the boolean equation evaluates as false, the control block will execute the second portion of the payload starting after the `|` character, if present, otherwise the tag will act as if the control block does not exist.
 
@@ -490,7 +501,8 @@ If the boolean equation evaluates to true, the block will result in the payload.
 For the `if`, `any`, and `all` control blocks, an optional else statement can be added after the payload by using a pipe character `|`.<br>
 If the boolean equation is true the payload is what is between the colon `:` and the pipe `|`.<br>
 If the boolean equation is false, the payload is what is between the pipe `|` and the end of the block `}`.<br>
-If the control block does not have an else statement and the boolean is false, the Tagscript Engine ignores that control block.
+If the control block does not have an else statement and the boolean is false, the Tagscript Engine ignores that control block.<br>
+Use only one `|` in the payload. With more than one, the whole payload is used when the condition is true and nothing when it is false.
 
 #### Data Storage & Parsing
 
@@ -509,9 +521,9 @@ Often in a tag, you might want to reference the same string of words, or the sam
   Assigns the content in the payload to the name given in the parameters. Block names are synonymous.
 
 ?> **Variable Naming**<br>
-You can name variables whatever you would like, but if they share the name of any other Tagscript block or block alias, they will not work to reference the payload. A common error is to name a variable<br>
+You can name variables whatever you would like, but avoid the names of other Tagscript blocks and block aliases. Variables are looked up before most blocks run, so a variable that shares a block's name takes over that name and the block stops working. Don't name a variable `random`, `rand` or `#`, because reading it back breaks the tag. A common error is to name a variable<br>
 `{=(c):content}`<br>
-`{c:}` is an alias for the command block. It is recommended that variable names be at least 2 characters long.
+after which `{c:...}` returns the variable instead of running a command block. It is recommended that variable names be at least 2 characters long.
 
 ##### Variable Blocks
 
@@ -523,7 +535,7 @@ To call the variable, or use the value stored in `variablename`, you reference t
 With a variable block, you can reference individual words in the variable, like parsing through a list, by specifying the index, or number, for that element as a parameter. The elements in a list are indexed according to their sequence. Index values for variables start at 1 and increment with each delimiter encountered. A delimiter is a sequence of one or more characters for specifying the boundary between separate, independent strings. The default delimiter for variables in Tagscript is a space. You can also set a custom delimiter for a variable block by specifying it as the variable block's payload.
 
 > **Variable Parsing Example**<br> > `{args}` is the most common variable used in tags, because it is how a tag's creator accesses the information included with the tag's invocation.<br>
-> In this example, `{args}` is:<br> > `Carl likes Subway. Today he got a Spicy Italian with - double pepperoni and double salami.`<br>
+> In this example, `{args}` is:<br> > `Carl likes Subway. Today he got a Spicy Italian with - double pepperoni, double salami, provolone, and tomatoes.`<br>
 
 <!-- tabs:start -->
 
@@ -533,7 +545,7 @@ Since space is the default delimiter, you can easily grab individual words<br>
 `{args(1)}==Carl`, `{args(2)}==likes`, and `{args(3)}==Subway.`<br>
 You can also use `{1}` to mean `{args(1)}`, `{2}` to mean `{args(2)}` etc...<br><br>
 You can parse backwards by using index values below 1.<br>
-`{args(0)}==tomatoes.`, `{args(-1)}==and`, `{args(-2)}==provolone`,<br><br>
+`{args(0)}==tomatoes.`, `{args(-1)}==and`, `{args(-2)}==provolone,`,<br><br>
 Use a `+` before the index to reference every element up to and including the index value.<br>
 `{args(+9)}==Carl likes Subway. Today he got a Spicy Italian`<br>
 Use a `+` after the index to reference the index value and every element after it.<br>
@@ -555,7 +567,7 @@ If you attempt to reference a span of elements using `+` after an index that is 
 
 ##### List & Cycle Blocks
 
-List and Cycle Blocks are another way to parse through a list of values in Tagscript. They both strictly use either commas `,` or tildes `~` as the delimiters for the list placed in the block's payload. Use tildes when elements contains commas. These blocks only functions in Tags.
+List and Cycle Blocks are another way to parse through a list of values in Tagscript. They both strictly use either commas `,` or tildes `~` as the delimiters for the list placed in the block's payload. Use tildes when elements contain commas.
 
 <!-- tabs:start -->
 
@@ -579,7 +591,7 @@ Both lists and cycles use 0 as the index for the first element in the list. List
 
 ##### Index Blocks
 
-The index block functions inversely compared to other data parsing blocks. Instead of using an index value to return an element from a list or string, it finds the specified element in the payload and returns that element's index value. This block only functions in Tags.
+The index block functions inversely compared to other data parsing blocks. Instead of using an index value to return an element from a list or string, it finds the specified element in the payload and returns that element's index value.
 
 `{index(element):list of elements}`
 Returns the index value of the element in the parameters for the content in the payload.
@@ -590,7 +602,7 @@ The index block uses 0 as the index for the first element in the payload. The in
 
 ##### Membership Test Operations
 
-Membership test operations are blocks that check a value in the block's parameters against the content in the payload and return a boolean value depending on if the value is present. Again, a boolean is a binary variable, having two possible values called _true_ and _false_. They check to see if the parameter is a member of the payload. These blocks only function in Tags.
+Membership test operations are blocks that check a value in the block's parameters against the content in the payload and return a boolean value depending on if the value is present. Again, a boolean is a binary variable, having two possible values called _true_ and _false_. They check to see if the parameter is a member of the payload.
 
 <!-- tabs:start -->
 
@@ -612,7 +624,7 @@ Checks the payload for the presence of the parameter as an element of the payloa
 
 ?> Because these blocks return a boolean value, in almost all use cases it is necessary to check their value, by using them inside Control blocks as one side of a boolean equation.<br>
 A common use for the contains block is to check if a user has a role.<br>
-`{if({contains(514905279188434972):{user(roleids)}}==true):That's user has the Fake Canadian role!}`
+`{if({contains(514905279188434972):{user(roleids)}}==true):That user has the Fake Canadian role!}`
 
 #### Embed Blocks
 
@@ -638,9 +650,9 @@ Sets the embed's description to the payload.
 
 <!-- tab:Color -->
 
-`{embed(color):#5989ab}`<br>
-Sets the color of the embed's left vertical bar to the hexidecimal value in the payload.<br>
-The payload for the `color` parameter must have a # preceding the hexidecimal color code.
+`{embed(color):#5989ab}` (`colour` also works)<br>
+Sets the color of the embed's left vertical bar to the hexadecimal value in the payload.<br>
+The payload for the `color` parameter must have a # preceding the hexadecimal color code.
 
 <!-- tab:Timestamp -->
 
@@ -665,7 +677,7 @@ Returns the number in the payload with the correct Ordinal Abbreviation followin
 
 ##### Case Blocks
 
-Case blocks change the case of the text in the payload. These blocks only function in Tags.
+Case blocks change the case of the text in the payload.
 
 <!-- tabs:start -->
 
@@ -689,7 +701,7 @@ These blocks are useful in sanitizing input when checking it against a list that
 
 ##### Text Replacement Blocks
 
-Text Replacement Blocks blocks involve replacing specific characters or substrings in the payload with other characters or substrings specified in the block's parameters. These blocks only function in Tags.
+Text Replacement Blocks blocks involve replacing specific characters or substrings in the payload with other characters or substrings specified in the block's parameters.
 
 <!-- tabs:start -->
 
@@ -743,7 +755,7 @@ Math blocks perform the mathematical operations in the payload and return the re
 - `a*b` Multiplication
 - `a/b` Division
 - `a%b` Modulo
-- `a^b` Exponent
+- `a^b` Exponent (results larger than about 2^1024 are refused)
 - `abs(x)` Absolute value of x
 - `round(x)` Rounds x to the nearest whole number
 - `trunc(x)` Truncates x to integer value (chops off decimals)
@@ -758,6 +770,7 @@ Math blocks perform the mathematical operations in the payload and return the re
 - `log(x)` Returns the logarithm of x (base 10)
 - `ln(x)` Returns the natural logarithm of x (base e)
 - `log2(x)` Returns the logarithm of x (base 2)
+- `sinh(x)`, `cosh(x)`, `tanh(x)` Hyperbolic sine, cosine and tangent of x
 - `pi` or `PI` can be used to indicate 𝜋 (3.141592653589793)
 - `e` or `E` can be used to indicate Euler's Number (2.718281828459045)
 
@@ -785,9 +798,9 @@ You can use `,` to separate simple lists, but if you want to use commas as part 
 ?> Elements in the payload can be weighted if that is desired. Weighting a value is the same as if that value was in the list of elements that many times.<br>
 `{random:4|a,2|b} is the same as {random:a,a,a,a,b,b}`
 
-> **Examples**<br> > `{rand:Hello, how are you?~Howdy}` will return either `Hello`, `how are you?` or `Howdy`.<br> > `{#({args}):1,2,3} {#({args}):one,two,three}` will always return elements with matching indices. `1 one`, `2 two`, or `3 three`.<br> > `{random:99|You lost,You won!} has a 1% chance of returning `You won!`.
+> **Examples**<br> > `{rand:Hello, how are you?~Howdy}` will return either `Hello, how are you?` or `Howdy`.<br> > `{#({args}):1,2,3} {#({args}):one,two,three}` will always return elements with matching indices. `1 one`, `2 two`, or `3 three`.<br> > `{random:99|You lost,You won!} has a 1% chance of returning `You won!`.
 
-?> Seed values are optional. When a seed value is included as a random block's parameter, the block will 'lock' the random choice to the same index value of the payload every time that same seed value is used. This works similar to a cycle block; the seed value might lock to an index value larger than the number of elements in the list and cycle around. Thus, seed_index % list_length might result in different index values being chosen should the same seed be used in random blocks with different list lengths.<br><br>
+?> Seed values are optional. When a seed value is included as a random block's parameter, the block will 'lock' the random choice: the same seed with the same list always gives the same result. Lists of the same length and weights pick the same position for the same seed. With a different list length, the same seed can land on a different position.<br><br>
 If you want tag users to receive the same random value each time they use the tag, a common method of doing so is setting the seed value to one of the `{user}` objects immutable properties, like `{user(id)}` or `{user(created_at)}`.
 
 ##### Range Blocks
@@ -816,8 +829,7 @@ Time blocks deal with time and how it is represented, as well as calculating the
 
 ?> Within this section whenever "DateTime" is mentioned, it means a date and time in the following format:<br>
 `yyyy-mm-dd HH:MM:SS`<br><br>
-Currently triggers, welcome messages, and autofeeds use periods `.` where the colons `:` are:<br>
-`yyyy-mm-dd HH.MM.SS`
+This format is the same in tags, triggers, welcome messages and autofeeds.
 
 ##### Strf Blocks
 
@@ -828,7 +840,7 @@ Returns the DateTime value listed in the parameters in the format described in t
 
 If no parameters are provided, the Tagscript Engine defaults to using the current DateTime as the implied parameters.
 
-> **Examples**<br> > `December 31st 1999 was a {strf(1999-12-31 23.59.59):%A}` will output `December 31st 1999 was a Friday`.<br> > `The current time is {strf:%-I:%M %p}` will output `The current time is` followed by whatever the current 12h clock is for UTC, like `2:19 AM`.<br> > `Your account was created on `{strf({user(created_at)}): %x}`will output`Your account was created on 2015/12/24`.
+> **Examples**<br> > `December 31st 1999 was a {strf(1999-12-31 23:59:59):%A}` will output `December 31st 1999 was a Friday`.<br> > `The current time is {strf:%-I:%M %p}` will output `The current time is` followed by whatever the current 12h clock is for UTC, like `2:19 AM`.<br> > `Your account was created on {strf({user(created_at)}):%Y/%m/%d}` will output `Your account was created on 2015/12/24`.
 
 ?> `%Y-%m-%d %H:%M:%S` & the short version `%F %T` are the DateTime format in strf codes, which can be useful for defining the payload of the timedelta block described below.<br>
 `{strf:%FT%T}.000Z` is the strf code for the ISO 8601 format, which is used when setting the timestamp in an embed's JSON. Useful if you're using Carl-bot's `cembed` or `ecembed` commands in a tag.<br>
@@ -869,7 +881,7 @@ Now let's give the embed a color! We'll use the mentioned target's color to pers
 
 > `{=(desc):Hello {target(mention)}, welcome to {server}!}`<br> > `{=(error):You need to mention someone.}`<br> > `{embed(description):{if({user(id)}!={target(id)}):{desc}|{error}}}`<br> > `{embed(color):{target(color)}}`
 
-But what if the target is a new user and does not have a color yet? Let's create a random hexidecimal color code and use that if the target does not have a color. To create a random hexidecimal color, we'll need to utilize 6 random blocks each with the set of all hexidecimal character values. Let's set the values to a variable named `hex` we'll call later to save space.\
+But what if the target is a new user and does not have a color yet? Let's create a random hexadecimal color code and use that if the target does not have a color. To create a random hexadecimal color, we'll need to utilize 6 random blocks each with the set of all hexadecimal character values. Let's set the values to a variable named `hex` we'll call later to save space.\
 
 `{=(hex):0,1,2,3,4,5,6,7,8,9,A,B,C,D,E,F}`
 
@@ -903,7 +915,7 @@ Let's combine everything and look at our final tag!
 
 What your verify tag's output might look like:
 
-!["Verify Tag"](_images/verify_tag.png ":size=50%")
+![A Discord chat where a user runs !verify on a mentioned member, and Carl-bot replies that it added the Verified role, followed by an embed saying hello and welcoming the member to the server.](_images/verify_tag.png ":size=50%")
 
 ?> You can add `{silent}` and `{delete}` anywhere in the tag if you do not want to see the output of the command block or want the tag's invocation automatically deleted.
 
@@ -956,9 +968,11 @@ This method assigns all the data that is related to the same holiday to variable
 Triggers are not custom commands. If you want things that are triggered by a prefix and a keyword, see the [Tag](#tags) section. Tags offer more functionality, better editing capabilities, will never have a limit to them and are just generally nicer for their intended purpose.
 Triggers fully support tagscript, check out [Advanced Usage](#advanced-usage) section to learn more.
 
-![Create Trigger](_images/trigger_create.png)
+![The carl.gg dashboard Triggers page with the Create Trigger dialog open, showing the Match Type dropdown, the Trigger and Response fields, the Whitelist Roles and Blacklist Roles selectors, and the Create button.](_images/trigger_create.png)
 
-!> Triggers **CANNOT** be more than 25000 characters in length. The content of the response cannot be more than 2000 characters of plaintext in length. A server can only have 50 triggers and a premium server can have 75 triggers. If more triggers than the respective limits exist on a server, any triggers after the limit alphabetically will no longer function. Embeds attached to trigger via the Dashboard are subject to the same limits detailed in the Embeds section.
+!> Triggers **CANNOT** be more than 25000 characters in length. The content of the response cannot be more than 2000 characters of plaintext in length. A server can only have 50 triggers and a premium server can have 75 triggers. If more triggers than the respective limits exist on a server, the extra triggers will no longer function. Embeds attached to trigger via the Dashboard are subject to the same limits detailed in the Embeds section.
+
+?> Trigger words must be 3 to 50 characters long. Carl-bot responds to at most one trigger per message and sends at most one trigger response every 5 seconds per server. Free servers can have 1 regex trigger and 1 role trigger; premium servers can have 3 regex triggers and 5 role triggers.
 
 ### Basic Triggers
 
@@ -968,12 +982,9 @@ Triggers fully support tagscript, check out [Advanced Usage](#advanced-usage) se
 
 | Name                                                                                                   | Example                                  | Usage                                                                                                                                                                                                                                                                                                                                                                                                |
 | ------------------------------------------------------------------------------------------------------ | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **triggers list**<br><span class="user-permissions">Manage Server</span>                               | `/triggers list`                         | Lists the triggers, and ignores for the server.                                                                                                                                                                                                                                                                                                                                                      |
-| **triggers create** \<trigger> \<response><br><span class="user-permissions">Manage Server</span>      | `/triggers create hello world`           | Adds a trigger that carlbot will look for and say/do something when it is said. This command looks for a substring within the message, meaning that if you add hi then this will also match. See the next command if that is too greedy for you.                                                                                                                                                     |
-| **triggers strict** \<trigger> \<response><br><span class="user-permissions">Manage Server</span>      | `/triggers strict hello world`           | This works a lot like normal ar add with one vital exception: it looks for exact sequences of words, rather than substrings. What this means is that if you add the strict trigger `hell` and someone says `hello` it will not match, it also means that triggers with more than one word requires an exact match per word (this is a lot more reasonable to use than this text makes it out to be). |
-| **triggers exact** \<trigger> \<response><br><span class="user-permissions">Manage Server</span>       | `/triggers exact hello world`            | This matches if the content of a message is the same as the trigger. Some exceptions such as punctuation and capitalization applies.                                                                                                                                                                                                                                                                 |
-| **triggers startswith** \<trigger> \<response><br><span class="user-permissions">Manage Server</span>  | `/triggers startswith hello hi`          | Matches if the start of the message matches.                                                                                                                                                                                                                                                                                                                                                         |
-| **triggers endswith** \<trigger> \<response><br><span class="user-permissions">Manage Server</span>    | `/triggers endswith world hello?`        | Like startswith except if it ends with it.                                                                                                                                                                                                                                                                                                                                                           |
+| **triggers server**<br><span class="user-permissions">Manage Server</span> | `/triggers server` | Shows a brief overview of the triggers and ignores for the server. |
+| **triggers list**<br><span class="user-permissions">Manage Server</span> | `/triggers list` | Lists all the triggers with their IDs in a paginated fashion. |
+| **triggers create** \<choice> \<trigger> \<response><br><span class="user-permissions">Manage Server</span> | `/triggers create choice:normal trigger:hello response:world` | Adds a trigger that carlbot will look for and say/do something when it is said. `choice` is the match type:<br>**normal**: looks for a substring within the message, so if you add `hi` then `this` will also match.<br>**strict**: looks for exact sequences of words rather than substrings, so the strict trigger `hell` will not match `hello`. Triggers with more than one word require an exact match per word.<br>**exact**: matches if the whole message is the same as the trigger, ignoring capitalization and the characters `` ` ´ ' " * _ ~ ``.<br>**startswith**: matches if the message starts with the trigger.<br>**endswith**: matches if the message ends with the trigger.<br>**regex**: see [Advanced Triggers](#advanced-triggers). |
 | **triggers remove** [trigger] [trigger_id]<br><span class="user-permissions">Manage Server</span>      | `/triggers remove hello`                 | Removes a trigger using either the trigger itself or the trigger id.                                                                                                                                                                                                                                                                                                                                 |
 | **triggers clear**<br><span class="user-permissions">Manage Server</span>                              | `/triggers clear`                        | Removes all triggers (with a prompt).                                                                                                                                                                                                                                                                                                                                                                |
 | **triggers channel** \<trigger> \<response><br><span class="user-permissions">Manage Server</span>     | `/triggers channel hello world`          | Like a normal trigger except it only listens in the channel you used the command in. Note: This will bypass any channel ignores (member ignores still work).                                                                                                                                                                                                                                         |
@@ -984,16 +995,16 @@ Triggers fully support tagscript, check out [Advanced Usage](#advanced-usage) se
 
 | Name                                                                                                                | Example                                           | Usage                                                                                                                                                                                                                                                                                                                                                                                                |
 | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [**triggers**\|**ar**\|**autoresponse**]<br><span class="user-permissions">Manage Server</span>                     | `@Carl-bot triggers`                              | Lists the triggers, and ignores for the server.                                                                                                                                                                                                                                                                                                                                                      |
+| [**triggers**\|**trigger**\|**ar**\|**autoresponse**]<br><span class="user-permissions">Manage Server</span>                     | `@Carl-bot triggers`                              | Lists the triggers, and ignores for the server.                                                                                                                                                                                                                                                                                                                                                      |
 | **triggers list**<br><span class="user-permissions">Manage Server</span>                                            | `@Carl-bot triggers list`                         | Lists all the triggers in a paginated fashion.                                                                                                                                                                                                                                                                                                                                                       |
-| **triggers** [add\|create] \<trigger> \<response><br><span class="user-permissions">Manage Server</span>            | `@Carl-bot triggers add "hello there" Hello!`     | Adds a trigger that carlbot will look for and say/do something when it is said. This command looks for a substring within the message, meaning that if you add hi then this will also match. See the next command if that is too greedy for you.                                                                                                                                                     |
-| **triggers** [strict\|s] \<trigger> \<response><br><span class="user-permissions">Manage Server</span>              | `@Carl-bot triggers strict "its coming home"`     | This works a lot like normal ar add with one vital exception: it looks for exact sequences of words, rather than substrings. What this means is that if you add the strict trigger `hell` and someone says `hello` it will not match, it also means that triggers with more than one word requires an exact match per word (this is a lot more reasonable to use than this text makes it out to be). |
-| **triggers** [exact\|e] \<trigger> \<response><br><span class="user-permissions">Manage Server</span>               | `@Carl-bot triggers exact "hey guys" Hello!`      | This matches if the content of a message is the same as the trigger. Some exceptions such as punctuation and capitalization applies.                                                                                                                                                                                                                                                                 |
+| **triggers** [add\|create\|+] \<trigger> \<response><br><span class="user-permissions">Manage Server</span>            | `@Carl-bot triggers add "hello there" Hello!`     | Adds a trigger that carlbot will look for and say/do something when it is said. This command looks for a substring within the message, meaning that if you add hi then this will also match. See the next command if that is too greedy for you.                                                                                                                                                     |
+| **triggers** [strict\|s] \<trigger> \<response><br><span class="user-permissions">Manage Server</span>              | `@Carl-bot triggers strict "its coming home" Football's coming home!` | This works a lot like normal ar add with one vital exception: it looks for exact sequences of words, rather than substrings. What this means is that if you add the strict trigger `hell` and someone says `hello` it will not match, it also means that triggers with more than one word requires an exact match per word (this is a lot more reasonable to use than this text makes it out to be). |
+| **triggers** [exact\|e] \<trigger> \<response><br><span class="user-permissions">Manage Server</span>               | `@Carl-bot triggers exact "hey guys" Hello!`      | This matches if the content of a message is the same as the trigger, ignoring capitalization and the characters `` ` ´ ' " * _ ~ ``. Other punctuation must match.                                                                                                                                                                                                                                                                 |
 | **triggers** [startswith\|sw] \<trigger> \<response><br><span class="user-permissions">Manage Server</span>         | `@Carl-bot triggers sw "how do i" read the wiki!` | Matches if the start of the message matches.                                                                                                                                                                                                                                                                                                                                                         |
 | **triggers** [endswith\|ew] \<trigger> \<response><br><span class="user-permissions">Manage Server</span>           | `@Carl-bot triggers ew "i think" no you don't`    | Like startswith except if it ends with it.                                                                                                                                                                                                                                                                                                                                                           |
 | **triggers** [remove\|del\|-\|delete] [trigger] [trigger_id]<br><span class="user-permissions">Manage Server</span> | `@Carl-bot triggers del 1234`                     | Removes a trigger using either the trigger itself or the trigger id.                                                                                                                                                                                                                                                                                                                                 |
 | **triggers clear**<br><span class="user-permissions">Manage Server</span>                                           | `@Carl-bot triggers clear`                        | Removes all triggers (with a prompt).                                                                                                                                                                                                                                                                                                                                                                |
-| **triggers** [channel\|cs] \<trigger> \<response><br><span class="user-permissions">Manage Server</span>            | `@Carl-bot triggers channel Hakuna Matata`        | Like a normal trigger except it only listens in the channel you used the command in. Note: This will bypass any channel ignores (member ignores still work).                                                                                                                                                                                                                                         |
+| **triggers** [channel\|cs\|c] \<trigger> \<response><br><span class="user-permissions">Manage Server</span>            | `@Carl-bot triggers channel Hakuna Matata`        | Like a normal trigger except it only listens in the channel you used the command in. Note: This will bypass any channel ignores (member ignores still work).                                                                                                                                                                                                                                         |
 | **triggers ignore** \<members_or_channels...><br><span class="user-permissions">Manage Server</span>                | `@Carl-bot triggers ignore @user #general`        | Blocks channels and or users from triggering responses.                                                                                                                                                                                                                                                                                                                                              |
 | **triggers unignore** \<members_or_channels...><br><span class="user-permissions">Manage Server</span>              | `@Carl-bot triggers unignore #general @user`      | Undoes what ignore does.                                                                                                                                                                                                                                                                                                                                                                             |
 
@@ -1007,27 +1018,25 @@ Triggers fully support tagscript, check out [Advanced Usage](#advanced-usage) se
 
 | Name                                                                                                     | Example                                | Usage                                                                                                                                |
 | -------------------------------------------------------------------------------------------------------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| **triggers regex** \<trigger> \<response><br><span class="user-permissions">Manage Server</span>         | `/triggers regex ^[0-9] Numbers only!` | Triggers are only invoked when a message matches regex.                                                                              |
-| **triggers role** \<response> [channel=current]<br><span class="user-permissions">Manage Server</span>   | `/triggers role Roles updated!`        | Triggers are only invoked when a role is added or removed to/from a user. There is a cooldown on user-role combination for 1 minute. |
-| **triggers role_blacklist** \<role> \<trigger_id><br><span class="user-permissions">Manage Server</span> | `/triggers role_blacklist @Muted 1234` | Adds a role to the trigger's blacklist. Users with blacklisted roles cannot trigger the response.                                    |
-| **triggers role_whitelist** \<role> \<trigger_id><br><span class="user-permissions">Manage Server</span> | `/triggers role_whitelist @Muted 1234` | Adds a role to the trigger's whitelist. Only users with whitelisted roles can trigger the response.                                  |
+| **triggers create** regex \<trigger> \<response><br><span class="user-permissions">Manage Server</span> | `/triggers create choice:regex trigger:^[0-9] response:Numbers only!` | Triggers are only invoked when a message matches the regex. Matching is case-insensitive. Free servers can have 1 regex trigger, premium servers 3. |
+| **triggers role** \<response> [channel=current]<br><span class="user-permissions">Manage Server</span>   | `/triggers role Roles updated!`        | Triggers are only invoked when a role is added or removed to/from a user. There is a cooldown on user-role combination for 1 minute. Free servers can have 1 role trigger, premium servers 5. |
 
 <!-- tab:Mention Commands -->
 
 | Name                                                                                                   | Example                                         | Usage                                                                                                                                |
 | ------------------------------------------------------------------------------------------------------ | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| **triggers regex** \<trigger> \<response><br><span class="user-permissions">Manage Server</span>       | `@Carl-bot triggers regex ^[0-9] Numbers only!` | Triggers are only invoked when a message matches regex.                                                                              |
-| **triggers role** \<response> [channel=current]<br><span class="user-permissions">Manage Server</span> | `@Carl-bot triggers role Roles updated!`        | Triggers are only invoked when a role is added or removed to/from a user. There is a cooldown on user-role combination for 1 minute. |
-| **triggers role_bl** \<role> \<trigger_id><br><span class="user-permissions">Manage Server</span>      | `@Carl-bot triggers role_bl @Muted 1234`        | Adds a role to the trigger's blacklist. Users with blacklisted roles cannot trigger the response.                                    |
-| **triggers role_wl** \<role> \<trigger_id><br><span class="user-permissions">Manage Server</span>      | `@Carl-bot triggers role_wl @Muted 1234`        | Adds a role to the trigger's whitelist. Only users with whitelisted roles can trigger the response.                                  |
+| **triggers** [regex\|reg] \<trigger> \<response><br><span class="user-permissions">Manage Server</span> | `@Carl-bot triggers regex ^[0-9] Numbers only!` | Triggers are only invoked when a message matches the regex. Matching is case-insensitive. Free servers can have 1 regex trigger, premium servers 3. |
+| **triggers** [role\|rl] \<response> [channel=current]<br><span class="user-permissions">Manage Server</span> | `@Carl-bot triggers role Roles updated!`        | Triggers are only invoked when a role is added or removed to/from a user. There is a cooldown on user-role combination for 1 minute. Free servers can have 1 role trigger, premium servers 5. |
 
 <!-- tabs:end -->
 
-Role triggers can use the `{role}`, `{target}` and `{user}` block to get information about the role that was added or removed, the target who got/lost the role and the user who updated the target's role . Role blocks contain certain properties. To access a Role block’s property, you specify the property name as the block’s parameter, like `{role(mention)}` or `{role(name)}`.
+?> Role whitelists and blacklists for triggers are set in the trigger editor on the [Dashboard](https://carl.gg). For message triggers they check the roles of the member who sent the message. For role triggers they check the role that was added or removed.
+
+Role triggers can use the `{role}`, `{target}` and `{user}` block to get information about the role that was added or removed, the target who got/lost the role and the user who updated the target's role. Role blocks contain certain properties. To access a Role block’s property, you specify the property name as the block’s parameter, like `{role(mention)}` or `{role(name)}`.
 
 - `(mention)`: the role mention.
 - `(position)`: the role's position in the role hierarchy.
 - `(id)`: the role's snowflake ID.
 - `(name)`: the role's name.
 - `(is_added)`: returns `true` if the role was added, `false` if it was removed.
-- `(has_elevated_perms)`: returns `true` if the role has <span title="Administrator, Manage Server, Manage Channels, Manage Roles, Manage Messages, Manage Expressions, Manage Webhooks, Manage Nicknames, Mention @everyone, Manage Threads and posts, Manage Events, Kick, Ban, Timeout"><b><u>elevated permissions</u></b></span>, `false` otherwise.
+- `(has_elevated_perms)`: returns `true` if the role has <span title="Administrator, Manage Server, Manage Channels, Manage Roles, Manage Messages, Manage Expressions, Manage Webhooks, Manage Nicknames, Kick, Ban"><b><u>elevated permissions</u></b></span>, `false` otherwise.

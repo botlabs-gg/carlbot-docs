@@ -21,21 +21,21 @@ Additionally, the bot uses _converters_ which makes specifying roles, members, c
 
 ?> Use the **[Dashboard](https://carl.gg)** to configure the bot easily without the need to use any commands.
 
-!["Bot Settings"](_images/bot_settings.png ":size=75%")
+![The Bot Settings page of the Carl-bot dashboard, showing the bot nickname field, the custom prefix list with ? and ! set, and the server's premium status.](_images/bot_settings.png ":size=75%")
 
 This guide will cover everything you need to do to get started with the basics of what carlbot offers.
 
 - ### Prefix
 
-  By default, Carl-bot responds to `/` slash commands. The bot also responds to mention commands, so you can use `@Carl-bot <command>` to run commands. Prefixes other than that are only used for Tags.
+  By default, Carl-bot responds to `/` slash commands. The bot also responds to mention commands, so you can use `@Carl-bot <command>` to run commands. Prefixes other than that are only used for Tags. If you haven't set any, the tag prefixes are `?` and `!`.
 
 - ### Channels
   - **Log Channel**: `/log channel` sets the channel where Carl-bot will log things such as message deletions, name changes, role updates and a lot more which you can find later on in this documentation.
-  - **Welcome/Leave Channel**: `/greetings welcome_channel` and `/greetings farewell_channel` set the channels where join/leave alerts will go. More on that later.
+  - **Welcome/Leave Channel**: `/greetings welcome_channel` and `/greetings farewell_channel` set the channels where join/leave alerts will go. A separate farewell channel is a [Premium](https://carl.gg/get-premium) feature. Without premium, leave alerts go to the welcome channel. More on that later.
 
 - ### Reaction Roles
 
-  Reaction roles work best in their own channels, so Carl-bot offers a command to create a channel specifically for reaction roles with some permissions that most users will find useful. You can create this channel using `/reactionrole channel`. If you are new, it is recommended to use `/reactionrole setup` instead.
+  Reaction roles work best in their own channels, so Carl-bot offers a command to create a channel specifically for reaction roles with some permissions that most users will find useful. You can create this channel using `/reactionrole channel`. If you are new, it is recommended to use `/reactionrole make` instead, which walks you through the setup.
 
 - ### Modlogs
 
@@ -56,8 +56,12 @@ This guide will cover everything you need to do to get started with the basics o
 !> Any future channels created will not be covered by Mute Role.
 
 - ### Welcome Message
-  You can set the welcome message that would be sent in the previously set [channel](#channels) using `/welcome`. You can also set a different message to be sent in a DM to the member upon joining by using `/joindm`. There are a few variables that can be used in these commands which you can read about in later sections, such as `{user}` for mentioning the user to whom the message is addressed to.
+  You can set the welcome message that would be sent in the previously set [channel](#channels) using `/greetings welcome`. You can also set a different message to be sent in a DM to the member upon joining by using `/greetings joindm`. There are a few variables that can be used in these commands which you can read about in later sections, such as `{user}` for mentioning the user to whom the message is addressed to.
 
-![Set Welcome](_images/welcome_channel.png ":size=75%")
+![The Welcome channel section of the dashboard, listing useful variables such as {mention}, {server} and {server(members)} above a channel picker and a Save button.](_images/welcome_channel.png ":size=75%")
 
 This is far from everything Carl-bot has to offer but at this point you will have set up the crucial things that you can set up.
+
+## FAQ
+
+Have a question that isn't covered here? See the [Frequently Asked Questions](/faq) page for answers to common problems, such as the bot not responding, missing permissions and premium slots.

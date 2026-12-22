@@ -4,17 +4,18 @@
 `--format/-f` Formatting rules for each member<br>
 `--desc/-d` Sort descending<br>
 `--has-roles/-r <roles...>` Show members with any of these roles<br>
-`--order/-o <by>` Order by name, id, created_at, joined_at or nick<br>
+`--order/-o <by>` Order by name, id, created_at (or created), joined_at (or joined) or nick. Defaults to name<br>
 `--limit/-l <number>` Only outputs that number of members<br>
 `--has-all-roles <roles...>` Show members with all these roles<br>
 `--no-roles` Show members without roles<br>
 `--enumerate/-e` Enumerate entries<br>
 `--separator/-s <sep>` Changes what the separator is (newline by default, no idea why anyone would want this)<br>
-`--dateformat <fmt>` Changes the way dates are represented. See [strftime.org](https://strftime.org) for these flags.<br>
+`--dateformat/--isoformat <fmt>` Changes the way dates are represented. See [strftime.org](https://strftime.org) for these flags.<br>
+`--name-contains <text...>` Show members whose name contains this text<br>
 
 ?> **Variables**<br>
 Variables follow `--format` or `-f`<br><br>
-`%u` is a full name, example: Carl-bot#1234
+`%u` is the member's username, example: carlbot
 `%n` is the member's display name (nick if it exists otherwise username)
 `%i` is their id
 `%c` is the account creation date
@@ -34,13 +35,13 @@ If you're not used to using flags this might be confusing, so here are some exam
 > Dumps the 10 oldest accounts with the patreon role. Output:<br> > `1. evlsmurf Mon Aug 31 22:23:33 2015`<br> > `2. Hammy:hamster: Thu Sep 24 23:04:31 2015`<br> > `3. iscottnoidea Tue Sep 29 14:35:10 2015`<br> > `4. Ahmad Fri Oct  2 14:22:21 2015`<br> > `5. Zerxion :coffee: Mon Oct  5 07:36:54 2015`<br> > `6. ! Whoozard Tue Oct 20 16:48:57 2015`<br> > `7. Iris Tue Oct 27 01:53:04 2015`<br> > `8. orangespire Thu Oct 29 06:51:14 2015`<br> > `9. aphoenix Mon Nov  9 02:09:03 2015`<br> > `10. Terra Fri Dec  4 02:49:17 2015`
 
 > **@Carl-bot dump -o id \--limit 10 \--no-roles**<br>
-> Dumps the 10 oldest accounts without roles. Output:<br> > `Andy#7194 (23572087872421888)`<br> > `macki#9999 (48287434319855616)`<br> > `Xaric123#8510 (49188871384072192)`<br> > `Blackstar#1425 (49212295229739008)`<br> > `Nyte#0001 (49253701973442560)`<br> > `Xin#1645 (49548576702861312)`<br> > `Fondue#7609 (49663303806357504)`<br> > `Ryando#2997 (53163621441605632)`<br> > `ZeroMastery#1287 (53695818749706240)`<br> > `Tristin#7915 (54374655984668672)`
+> Dumps the 10 oldest accounts without roles. Output:<br> > `Andy (23572087872421888)`<br> > `macki (48287434319855616)`<br> > `Xaric123 (49188871384072192)`<br> > `Blackstar (49212295229739008)`<br> > `Nyte (49253701973442560)`<br> > `Xin (49548576702861312)`<br> > `Fondue (49663303806357504)`<br> > `Ryando (53163621441605632)`<br> > `ZeroMastery (53695818749706240)`<br> > `Tristin (54374655984668672)`
 
 > **@Carl-bot dump -o joined_at -d \--limit 1 -r Moderator**<br>
 > Dumps the moderator who joined most recently
 
 The order of the flags does not matter, below is a more in-depth explanation of how it works.
-!["Dump"](_images/dump.png ":size=65%")
+!["Annotated example of !dump --enumerate -f %u (%i) -o id -d --limit 50, explaining that --enumerate numbers each line, -f sets the format, -o id orders by ID and -d sorts descending."](_images/dump.png ":size=65%")
 
 <!-- tab:Slash Commands -->
 
@@ -48,19 +49,21 @@ The order of the flags does not matter, below is a more in-depth explanation of 
 
 The syntax is `/stats dump [role] [query]`<br><span class="user-permissions">Manage Roles</span>
 
+Pick the role in the `role` option and type all the flags into the `query` option.
+
 If you're not used to using flags this might be confusing, so here are some examples and what they do:
 
-> **/stats dump @Patrons \--enumerate \--order id -f %n %c \--dateformat %c \--limit 10**<br>
+> **/stats dump role:@Patrons query:\--enumerate \--order id -f %n %c \--dateformat %c \--limit 10**<br>
 > Dumps the 10 oldest accounts with the patreon role. Output:<br> > `1. evlsmurf Mon Aug 31 22:23:33 2015`<br> > `2. Hammy:hamster: Thu Sep 24 23:04:31 2015`<br> > `3. iscottnoidea Tue Sep 29 14:35:10 2015`<br> > `4. Ahmad Fri Oct  2 14:22:21 2015`<br> > `5. Zerxion :coffee: Mon Oct  5 07:36:54 2015`<br> > `6. ! Whoozard Tue Oct 20 16:48:57 2015`<br> > `7. Iris Tue Oct 27 01:53:04 2015`<br> > `8. orangespire Thu Oct 29 06:51:14 2015`<br> > `9. aphoenix Mon Nov  9 02:09:03 2015`<br> > `10. Terra Fri Dec  4 02:49:17 2015`
 
-> **/stats dump -o id \--limit 10 \--no-roles**<br>
-> Dumps the 10 oldest accounts without roles. Output:<br> > `Andy#7194 (23572087872421888)`<br> > `macki#9999 (48287434319855616)`<br> > `Xaric123#8510 (49188871384072192)`<br> > `Blackstar#1425 (49212295229739008)`<br> > `Nyte#0001 (49253701973442560)`<br> > `Xin#1645 (49548576702861312)`<br> > `Fondue#7609 (49663303806357504)`<br> > `Ryando#2997 (53163621441605632)`<br> > `ZeroMastery#1287 (53695818749706240)`<br> > `Tristin#7915 (54374655984668672)`
+> **/stats dump query:-o id \--limit 10 \--no-roles**<br>
+> Dumps the 10 oldest accounts without roles. Output:<br> > `Andy (23572087872421888)`<br> > `macki (48287434319855616)`<br> > `Xaric123 (49188871384072192)`<br> > `Blackstar (49212295229739008)`<br> > `Nyte (49253701973442560)`<br> > `Xin (49548576702861312)`<br> > `Fondue (49663303806357504)`<br> > `Ryando (53163621441605632)`<br> > `ZeroMastery (53695818749706240)`<br> > `Tristin (54374655984668672)`
 
-> **/stats dump -o joined_at -d \--limit 1 -r Moderator**<br>
+> **/stats dump query:-o joined_at -d \--limit 1 -r Moderator**<br>
 > Dumps the moderator who joined most recently
 
 The order of the flags does not matter, below is a more in-depth explanation of how it works.
-!["Dump"](_images/dump_slash.png ":size=65%")
+!["Annotated example of /dump --enumerate -f %u (%i) -o id -d --limit 50, explaining that --enumerate numbers each line, -f sets the format, -o id orders by ID and -d sorts descending."](_images/dump_slash.png ":size=65%")
 
 <!-- tabs:end -->
 
@@ -69,7 +72,8 @@ The order of the flags does not matter, below is a more in-depth explanation of 
 Highlighting means you will receive a message when your keyword is said in chat. The matching is approximate and works really similarly to discord search (basically, if you search your keyword in discord search, you will find messages that would trigger the highlight, roughly speaking). This may also be called Pager/Paging.
 
 ?> You will only be highlighted if you have <span style="color: red;">Manage Messages</span> permission in the channel and if you haven't posted in the past 5 minutes.<br>
-For multi-word highlights, it will look for a sequence of words, not a substring.
+For multi-word highlights, it will look for a sequence of words, not a substring.<br>
+Each highlight must be 2-50 characters long, and you can have up to 20 highlights per server.
 
 <!-- tabs:start -->
 
@@ -81,9 +85,9 @@ For multi-word highlights, it will look for a sequence of words, not a substring
 | **highlight matches** \<words><br><span class="user-permissions">Manage Messages</span>   | `/highlight matches carl-bot is cute` | Tests a sentence and sees which if any words would notify you. |
 | **highlight block** \<blocks><br><span class="user-permissions">Manage Messages</span>    | `/highlight block @user #general`     | Messages sent in this channel/from this user won't notify you. |
 | **highlight unblock** \<unblock><br><span class="user-permissions">Manage Messages</span> | `/highlight unblock #general`         | Unblocks the user/channel.                                     |
-| **highlight show**<br><span class="user-permissions">Manage Messages</span>               | `/highlight show`                     | Shows which words you have set to highlight you.               |
-| **highlight clear**<br><span class="user-permissions">Manage Messages</span>              | `/highlight clear`                    | Removes all of your highlighted words.                         |
-| **highlight remove** \<word><br><span class="user-permissions">Manage Messages</span>     | `/highlight remove carl-bot`          | Removes a word from your highlighted word.                     |
+| **highlight show**               | `/highlight show`                     | Shows which words you have set to highlight you.               |
+| **highlight clear**              | `/highlight clear`                    | Removes all of your highlighted words.                         |
+| **highlight remove** \<word>     | `/highlight remove carl-bot`          | Removes a word from your highlighted word.                     |
 
 <!-- tab:Mention Commands -->
 
@@ -93,9 +97,9 @@ For multi-word highlights, it will look for a sequence of words, not a substring
 | **highlight** [m\|match] \<sentence><br><span class="user-permissions">Manage Messages</span>         | `@Carl-bot hl match carl-bot is cute` | Tests a sentence and sees which if any words would notify you. |
 | **highlight block** \<members/channels><br><span class="user-permissions">Manage Messages</span>      | `@Carl-bot hl block @user #general`   | Messages sent in this channel/from this user won't notify you. |
 | **highlight unblock** \<members/channels><br><span class="user-permissions">Manage Messages</span>    | `@Carl-bot hl unblock #general`       | Unblocks the user/channel.                                     |
-| **highlight show**<br><span class="user-permissions">Manage Messages</span>                           | `@Carl-bot hl show`                   | Shows which words you have set to highlight you.               |
-| **highlight clear**<br><span class="user-permissions">Manage Messages</span>                          | `@Carl-bot hl clear`                  | Removes all of your highlighted words.                         |
-| **highlight [-\|del]** \<word><br><span class="user-permissions">Manage Messages</span>               | `@Carl-bot hl del carl-bot`           | Removes a word from your highlighted words.                    |
+| **highlight show**                           | `@Carl-bot hl show`                   | Shows which words you have set to highlight you.               |
+| **highlight clear**                          | `@Carl-bot hl clear`                  | Removes all of your highlighted words.                         |
+| **highlight [-\|del]** \<word>               | `@Carl-bot hl del carl-bot`           | Removes a word from your highlighted words.                    |
 
 <!-- tabs:end -->
 
@@ -137,13 +141,13 @@ For multi-word highlights, it will look for a sequence of words, not a substring
 
 | Name                                                                                  | Example               | Usage                                                                                                   |
 | ------------------------------------------------------------------------------------- | --------------------- | ------------------------------------------------------------------------------------------------------- |
-| **poll** \<question> [choices]<br><span class="user-permissions">Manage Server</span> | `/poll Is this nice?` | Creates a thumbs up-down poll where users vote with reactions. Use `\|` or `,` to separate the choices. |
+| **poll** \<question> [choices]<br><span class="user-permissions">Manage Server</span> | `/poll Is this nice?` | Creates a poll where users vote with reactions. Without choices it is a thumbs up/down poll. With 2-10 choices (separated by `\|` or `,`), members vote with number reactions. The question can't contain `\|` or `,` and can be up to 256 characters. |
 
 <!-- tab:Mention Commands -->
 
 | Name                                                                                    | Example                               | Usage                                                                                                                |
 | --------------------------------------------------------------------------------------- | ------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| **poll** \<question_and_choices><br><span class="user-permissions">Manage Server</span> | `@Carl-bot poll Is this nice?,Yes,No` | Creates a thumbs up-down poll where users vote with reactions. Use `\|` or `,` to separate the question and choices. |
+| **poll** \<question_and_choices><br><span class="user-permissions">Manage Server</span> | `@Carl-bot poll Is this nice?,Yes,No` | Creates a poll where users vote with reactions. Without choices it is a thumbs up/down poll. Use `\|` or `,` to separate the question and 2-10 choices; members vote with number reactions. |
 
 <!-- tabs:end -->
 
@@ -162,7 +166,7 @@ For multi-word highlights, it will look for a sequence of words, not a substring
 | **reminder cancel** \<id>               | `/reminder cancel 42`            | Removes the reminder with that ID.                                                                                      |
 | **reminder subscribe** \<id>            | `/reminder subscribe 97`         | Copies a reminder someone else made.                                                                                    |
 | **reminder clear**                      | `/reminder clear`                | Removes all your reminders from the server or all reminders if used in DMs.                                             |
-| **reminder repeat** \<rm_id> [duration] | `/reminder repeat 247 20d`       | Sets a reminder to be repeated.                                                                                         |
+| **reminder repeat** \<rm_id> [duration] | `/reminder repeat 247 20d` | Sets a reminder to be repeated every `duration` (minimum 1 hour). Leave `duration` empty to stop it repeating. |
 | **reminder when** \<reminder_id>        | `/reminder when 247`             | Shows some information about a timer created in the server or from you if used in DMs.                                  |
 
 <!-- tab:Mention Commands -->
@@ -170,11 +174,11 @@ For multi-word highlights, it will look for a sequence of words, not a substring
 | Name                                                            | Example                       | Usage                                                                                                                   |
 | --------------------------------------------------------------- | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | [**rm**\|**reminder**\|**remindme**\|**timer**] \<when> [about] | `@Carl-bot rm birthday 1d`    | Sets up a reminder to send a message reminding you about the thing. If you use a human time like `at noon` it uses UTC. |
-| **reminder mine**                                               | `@Carl-bot rm mine`           | Shows your reminders.                                                                                                   |
+| [**reminder mine**\|**reminders**] | `@Carl-bot rm mine` | Shows your reminders. |
 | **reminder** [-\|remove\|del] \<id>                             | `@Carl-bot rm - 42`           | Removes the reminder with that ID.                                                                                      |
 | **subscribe** \<id>                                             | `@Carl-bot rm subscribe 97`   | Copies a reminder someone else made.                                                                                    |
 | **reminder clear**                                              | `@Carl-bot rm clear`          | Removes all your reminders from the server or all reminders if used in DMs.                                             |
-| **reminder repeat** \<id> \<interval>                           | `@Carl-bot rm repeat 247 20d` | Sets a reminder to be repeated.                                                                                         |
+| **reminder repeat** \<id> [interval] | `@Carl-bot rm repeat 247 20d` | Sets a reminder to be repeated every `interval` (minimum 1 hour). Leave `interval` out to stop it repeating. |
 | **reminder when** \<id>                                         | `@Carl-bot rm when 247`       | Shows some information about a timer created in the server or from you if used in DMs.                                  |
 
 <!-- tabs:end -->
@@ -182,6 +186,8 @@ For multi-word highlights, it will look for a sequence of words, not a substring
 ## Giveaways
 
 Create and manage giveaways in your server easily!
+
+?> - Up to 1 active giveaway per server (10 with Premium)<br>- 1 to 50 winners<br>- Maximum duration: 60 days (180 days with Premium)<br>- Prize must be under 256 characters
 
 <!-- tabs:start -->
 
@@ -192,18 +198,18 @@ Create and manage giveaways in your server easily!
 | **giveaway create** \<duration> \<winners> \<prize> [channel=current]<br><span class="user-permissions">Manage Server</span> | `/giveaway create 10m 1 Nitro` | Creates a giveaway for the specified duration, number of winners, prize and optional channel which defaults to the channel that the command is used in.                      |
 | **giveaway reroll** \<giveaway_id> [replace] [exclude]<br><span class="user-permissions">Manage Server</span>                | `/giveaway reroll 23 @user`    | Rerolls the giveaway with the specified giveaway id. Optionally, you can mention the winners that should be replaced and/or members that should be excluded from the reroll. |
 | **giveaway end** \<giveaway_id><br><span class="user-permissions">Manage Server</span>                                       | `/giveaway end 42`             | Ends an ongoing giveaway prematurely. You will be asked if you want to announce winners or not.                                                                              |
-| **giveaway list** [choice=active]<br><span class="user-permissions">Manage Server</span>                                     | `/giveaway list inactive`      | Shows the list of active/inactive giveaways.                                                                                                                                 |
-| **giveaway participants** \<giveaway_id><br><span class="user-permissions">Manage Server</span>                              | `/giveaway participants 4`     | Check the users that have participated in a particular giveaway.                                                                                                             |
+| **giveaway list** [choice=active]                                     | `/giveaway list inactive`      | Shows the list of active/inactive giveaways.                                                                                                                                 |
+| **giveaway participants** \<giveaway_id>                              | `/giveaway participants 4`     | Check the users that have participated in a particular giveaway.                                                                                                             |
 
 <!-- tab:Mention Commands -->
 
 | Name                                                                                                                  | Example                                       | Usage                                                                                                                                                                                                                            |
 | --------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **giveaway** \<duration> \<winners> \<prize> [channel=current]<br><span class="user-permissions">Manage Server</span> | `@Carl-bot giveaway 1h10m 2 Nitro #giveaways` | Creates a giveaway for the specified duration, number of winners, prize and optional channel which defaults to the channel that the command is used in.                                                                          |
-| **giveaway reroll** \<giveaway_id> [flags]<br><span class="user-permissions">Manage Server</span>                     | `@Carl-bot giveaway reroll 23 -exclude @user` | Rerolls the giveaway with the specified case id. Optionally, you can use the following flags: <br>`-replace` Only replaces the mentioned winners in the reroll<br>`-exclude` Excludes the mentioned participants from the reroll |
-| **giveaway end** \<case_id><br><span class="user-permissions">Manage Server</span>                                    | `@Carl-bot giveaway end 42`                   | Ends an ongoing giveaway prematurely. You will be asked if you want to announce winners or not.                                                                                                                                  |
-| **giveaway list** [choice=active]<br><span class="user-permissions">Manage Server</span>                              | `@Carl-bot giveaway list active`              | Shows the list of active/inactive giveaways.                                                                                                                                                                                     |
-| **giveaway participants** \<case_id><br><span class="user-permissions">Manage Server</span>                           | `@Carl-bot giveaway participants 4`           | Check the users that have participated in a particular giveaway.                                                                                                                                                                 |
+| **giveaway reroll** \<giveaway_id> [flags]<br><span class="user-permissions">Manage Server</span>                     | `@Carl-bot giveaway reroll 23 -exclude @user` | Rerolls the giveaway with the specified giveaway id. Optionally, you can use the following flags: <br>`-replace` Only replaces the mentioned winners in the reroll<br>`-exclude` Excludes the mentioned participants from the reroll |
+| **giveaway end** \<giveaway_id><br><span class="user-permissions">Manage Server</span>                                    | `@Carl-bot giveaway end 42`                   | Ends an ongoing giveaway prematurely. You will be asked if you want to announce winners or not.                                                                                                                                  |
+| **giveaway list** [choice=active]                              | `@Carl-bot giveaway list active`              | Shows the list of active/inactive giveaways.                                                                                                                                                                                     |
+| **giveaway participants** \<giveaway_id>                           | `@Carl-bot giveaway participants 4`           | Check the users that have participated in a particular giveaway.                                                                                                                                                                 |
 
 <!-- tabs:end -->
 
@@ -215,7 +221,7 @@ Ever wanted to stick a message to the bottom of a channel since no one ever open
 
 This feature is available for Premium users only.
 
-[![Premium Button](_images/premium_button.png)](https://carl.gg/get-premium)
+[![Purple Get Premium button with a crown icon that links to the Carl-bot Premium page.](_images/premium_button.png)](https://carl.gg/get-premium)
 
 <!-- tabs:start -->
 
@@ -226,15 +232,35 @@ This feature is available for Premium users only.
 | **sticky add** \<message> [duration=1day] [channel=current]<br><span class="user-permissions">Manage Server</span>            | `/sticky add No Spam`    | Create a sticky message in the current or a specified channel.                                      |
 | **sticky list** <br><span class="user-permissions">Manage Server</span>                                                       | `/sticky list`           | View all active sticky messages across your server, including their duration and next refresh time. |
 | **sticky remove** [channel=current]<br><span class="user-permissions">Manage Server</span>                                    | `/sticky remove`         | Remove an active sticky message in the current or a specified channel.                              |
-| **sticky template** \<template_name> [duration=1day] [channel=current]<br><span class="user-permissions">Manage Server</span> | `/sticky template Stick` | Apply a pre-set sticky messatge format for quick setup.                                             |
+| **sticky template** \<template_name> [duration=1day] [channel=current]<br><span class="user-permissions">Manage Server</span> | `/sticky template Stick` | Apply a pre-set sticky message format for quick setup.                                             |
 
 <!-- tab:Mention Commands -->
 
 | Name                                                                                                                         | Example                          | Usage                                                                                               |
 | ---------------------------------------------------------------------------------------------------------------------------- | -------------------------------- | --------------------------------------------------------------------------------------------------- |
 | **sticky** [channel=current] [duration=1day] \<message><br><span class="user-permissions">Manage Server</span>               | `@Carl-bot sticky No Spam`       | Create a sticky message in the current or a specified channel.                                      |
-| **stickylist** <br><span class="user-permissions">Manage Server</span>                                                       | `@Carl-bot stickylist`           | View all active sticky messages across your server, including their duration and next refresh time. |
-| **stickyremove** [channel=current]<br><span class="user-permissions">Manage Server</span>                                    | `@Carl-bot stickyremove`         | Remove an active sticky message in the current or a specified channel.                              |
-| **stickytemplate** [channel=current] [duration=1day] \<template_name><br><span class="user-permissions">Manage Server</span> | `@Carl-bot stickytemplate Stick` | Apply a pre-set sticky messatge format for quick setup.                                             |
+| **sticky list**<br><span class="user-permissions">Manage Server</span> | `@Carl-bot sticky list` | View all active sticky messages across your server, including their duration and next refresh time. |
+| **sticky remove** [channel=current]<br><span class="user-permissions">Manage Server</span> | `@Carl-bot sticky remove` | Remove an active sticky message in the current or a specified channel. |
+| **sticky template** [channel=current] [duration=1day] \<template_name><br><span class="user-permissions">Manage Server</span> | `@Carl-bot sticky template Stick` | Apply a pre-set sticky message format for quick setup. |
+
+<!-- tabs:end -->
+
+## Temporary Channels
+
+?> **Premium only.** Creates a text channel that Carl-bot deletes automatically after the duration you give. The duration must be at least 5 minutes. The channel copies the permissions of its category (or of the current channel's category if you don't pick one). Carl-bot needs the **Manage Channels** permission, and the command can be used up to 12 times per hour per server.
+
+<!-- tabs:start -->
+
+<!-- tab:Slash Commands -->
+
+| Name | Example | Usage |
+| --- | --- | --- |
+| **tempchannel** \<duration> \<channel_name> [category]<br><span class="user-permissions">Manage Server</span> | `/tempchannel 2h giveaway-winners` | Creates a temporary text channel that is deleted after the duration. |
+
+<!-- tab:Mention Commands -->
+
+| Name | Example | Usage |
+| --- | --- | --- |
+| [**tempchannel**\|**tmpchn**] \<duration> \<channel_name><br><span class="user-permissions">Manage Server</span> | `@Carl-bot tempchannel 2h giveaway-winners` | Creates a temporary text channel that is deleted after the duration. |
 
 <!-- tabs:end -->
