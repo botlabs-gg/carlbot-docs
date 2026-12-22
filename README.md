@@ -17,6 +17,12 @@ It is hosted on https://docs.carl.gg.
 - Install docsify-cli `npm i docsify-cli -g`
 - Then do `docsify serve ./docs` to host the documentation on `https://localhost:3000`
 
+## AI assistants
+
+Docsify builds each page in the browser, so AI assistants and other tools that fetch pages without running JavaScript see an empty page. They can still read the docs because GitHub Pages serves every page's markdown as-is (for example https://docs.carl.gg/roles.md).
+
+`docs/llms.txt` ([llmstxt.org](https://llmstxt.org) format) points those tools to each page and explains the docsify syntax they'll see. When you add, rename or remove a page, update its line in `docs/llms.txt` as well as `_sidebar.md`.
+
 ## Contributing Guidelines
 
 - You can fork this repository, and make changes and raise a pull-request.

@@ -1,8 +1,8 @@
 Perks are a set of features that are available to users through the bot's **[Discord Store](https://discord.com/discovery/applications/235148962103951360/store)**. You can manage your perks through the following commands or through the **[Dashboard](https://carl.gg)** in the **Server Discovery** section.
 
-[![Discord Store](_images/discordstore_button.png)](https://discord.com/discovery/applications/235148962103951360/store)
+[![Discord Store button linking to Carl-bot's store on Discord.](_images/discordstore_button.png)](https://discord.com/discovery/applications/235148962103951360/store)
 
-![Perks](_images/perks.png ":size=75%")
+![The Server Perks page of the dashboard, showing the server's rank, its active Bumps Multiplier and Superbumps perks with expiry dates, and Activate buttons for the perk packs you own.](_images/perks.png ":size=75%")
 
 ## Superbumps
 

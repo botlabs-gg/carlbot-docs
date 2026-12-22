@@ -1,0 +1,48 @@
+# Carl-bot
+
+> Carl-bot is a multi-purpose Discord bot: reaction roles, automod, logging, moderation, welcome messages, levels, custom commands (tags and triggers) with the TagScript language, feeds, starboard, suggestions and more. Configure it with slash commands, by mentioning the bot (`@Carl-bot <command>`), or on the dashboard at https://carl.gg.
+
+Command syntax used throughout: `<arg>` is required, `[arg]` is optional, `[arg=default]` has a default, `...` means more than one value is accepted. Commands are shown in two forms: slash commands (`/ban`) and mention commands (`@Carl-bot ban`).
+
+The human-readable docs are at https://docs.carl.gg; links to `https://docs.carl.gg/#/<page>` open the same content for people. For support, use the Carl-bot Help Discord server: https://discord.gg/S2ZkBTnd8X.
+
+## Reading the pages
+
+The pages below are the site's source markdown, written for [docsify](https://docsify.js.org). A few docsify conventions appear in them:
+
+- A line starting with `?>` is a tip; a line starting with `!>` is an important warning.
+- `<!-- tab:Slash Commands -->` and `<!-- tab:Mention Commands -->` start two versions of the same command table: one for slash commands (`/ban`), one for mention commands (`@Carl-bot ban`). `<!-- tabs:start -->` and `<!-- tabs:end -->` wrap them.
+- `<span class="user-permissions">Manage Roles</span>` is the Discord permission the person running the command needs.
+- `\<arg>` in tables is an escaped `<arg>`. Image alt text describes the dashboard screenshot it replaces.
+- Links like `https://docs.carl.gg/#/roles?id=autoroles` open the same page section for people in a browser; share those with users.
+
+## Docs
+
+- [Notice](https://docs.carl.gg/notice.md): Carl-bot moved from prefix commands to slash commands; tags still use custom prefixes.
+- [Getting Started](https://docs.carl.gg/getting-started.md): Command syntax (<required>, [optional]), how to run commands, and basic setup: welcome messages, logging, reaction roles, starboard.
+- [Config](https://docs.carl.gg/config.md): Server-wide settings: prefixes for tags, disabling/enabling/restricting commands, mod and admin roles, ignored channels.
+- [Personalization](https://docs.carl.gg/personalization.md): Premium: give the bot a custom avatar and banner in your server.
+- [Automod](https://docs.carl.gg/automod.md): Automatic moderation: spam, mentions, links, invites, attachments, censored words, punishments, warn thresholds, auto purge.
+- [Embeds](https://docs.carl.gg/embeds.md): Create and edit embed messages with commands or the dashboard embed builder.
+- [Feeds](https://docs.carl.gg/feeds.md): Feeds let users opt into announcement roles that get pinged without making the role mentionable.
+- [Fun](https://docs.carl.gg/fun.md): Fun commands: animal pictures, 8ball, urban dictionary, emoji stealing, dice and more.
+- [Games](https://docs.carl.gg/games.md): Game commands and alerts: free game alerts, toproll, rank and others.
+- [Greetings](https://docs.carl.gg/greetings.md): Welcome, leave, ban and join-DM messages, birthday messages, and the variables they support.
+- [Levels](https://docs.carl.gg/levels.md): XP and levelling: XP rates and formula, level-up messages, role rewards, rank cards, blacklists.
+- [Logging](https://docs.carl.gg/logging.md): Server logs and modlogs: which events can be logged, log channels, and quick setup.
+- [Misc](https://docs.carl.gg/misc.md): Miscellaneous commands that don't fit another category.
+- [Moderation](https://docs.carl.gg/moderation.md): Moderation commands: ban, kick, mute, timeout, warnings, purge, lockdown, cases and user notes.
+- [Notifications](https://docs.carl.gg/notifications.md): Twitch, YouTube and other alerts posted to a channel, their limits and message variables.
+- [Perks](https://docs.carl.gg/perks.md): Discord Store perks such as superbumps for server discovery.
+- [Premium](https://docs.carl.gg/premium.md): Carl-bot premium: linking Patreon or Discord subscriptions and premium commands.
+- [Roles](https://docs.carl.gg/roles.md): Autoroles, sticky roles, reaction roles (types, limits, management), role and bulk role commands, timed roles, rank (self-assignable) roles.
+- [Starboard](https://docs.carl.gg/starboard.md): Starboard: repost messages that get enough star reactions to a dedicated channel.
+- [Suggestions](https://docs.carl.gg/suggestions.md): Suggestion channels: making suggestions, approving/denying them, and settings.
+- [Tags & Triggers](https://docs.carl.gg/tagstriggers.md): Tags (custom commands), triggers (auto-responses), and the full TagScript language reference.
+- [Utilities](https://docs.carl.gg/utilities.md): Utility commands: reminders, polls, giveaways, highlights, sticky messages, server/user info, member dump.
+- [FAQ](https://docs.carl.gg/faq.md): Answers to common questions and problems.
+
+## Optional
+
+- [Dashboard](https://carl.gg): configure the bot in the browser.
+- [Premium](https://carl.gg/get-premium): premium plans and what they unlock.

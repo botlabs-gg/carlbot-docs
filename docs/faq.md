@@ -11,11 +11,11 @@ The default prefixes for Carl-bot commands are `/` and `@Carl-bot`. There are al
 ?> To enable this option you would need to do the following:<br>
 Discord Settings > Advanced > Developer Mode > Enable
 
-![Discord ID](_images/faq_discordid.png ":size=75%")
+![Discord User Settings open on the Advanced page, with the Advanced menu item and the Developer Mode toggle (switched on) highlighted in red.](_images/faq_discordid.png ":size=75%")
 
 ### Another bot has the same command and they both respond, what do I do? {docsify-ignore}
 
-Depends on what you're after. If you need to use both, you're pretty much forced to change the prefix of either bot. If you just want the command that is not from Carl-bot then you can disable it with `/config disable`. If you just want Carl-bot's command then you may create an alias using tags and `{cmd:cmdname {args}}`. Check out the [Advanced Usage section in Tags category](/tagstriggers?id=advanced-usage) for more information.
+Carl-bot's commands only run as `/` slash commands or `@Carl-bot` mention commands, so they won't clash with another bot's prefix commands. A clash can still happen if one of your Carl-bot tags uses the same prefix and name as the other bot's command; in that case change your tag prefix with `/prefix set` or rename the tag. If you just want the command that is not from Carl-bot then you can disable it with `/config disable`. If you just want Carl-bot's command then you may create an alias using tags and `{cmd:cmdname {args}}`. Check out the [Advanced Usage section in Tags category](/tagstriggers?id=advanced-usage) for more information.
 
 ### Why does the bot complain about requiring more permissions? I've given it <span style="color: red;">Manage Roles</span> already. {docsify-ignore}
 
@@ -33,7 +33,7 @@ This is a [Premium](https://carl.gg/get-premium) feature that aims to streamline
 1. Set up the drama channel on either the Dashboard or with the command `/automod drama`.
 2. Set the automod punishment to `Post to drama channel` on the Dashboard.
 
-![Drama Channel](_images/faq_drama.png ":size=75%")
+![A drama channel post from Carl-bot: an invite-spam alert showing the flagged messages in context, with reaction buttons below for the moderator to pick a punishment.](_images/faq_drama.png ":size=75%")
 
 ### I am missing premium slots. A different tier is shown than the one I subscribed to on Patreon. {docsify-ignore}
 
@@ -50,8 +50,11 @@ This is a [Premium](https://carl.gg/get-premium) feature that aims to streamline
 
 ### How do I transfer my premium to another server? {docsify-ignore}
 
-To transfer your premium status to another server, you need to remove premium from the current server you have premium on with the `/premium removepremium` command. Then use the `/premium addpremium` command in the server you want to transfer your premium status to. You can also mark the server as premium from the [Dashboard](https://carl.gg/).
-If you don’t access to the server where you used your premium, simply use the `/premium listpremium` command to list the server IDs where you have premium, and then you can use the `/premium removepremium` command to remove it from that server.
+To transfer your premium status to another server, you need to remove premium from the current server you have premium on with the `/premium removepremium` command. Then use the `/premium addpremium` command in the server you want to transfer your premium status to. You can also mark the server as premium from the [Dashboard](https://carl.gg/). If you have both Patreon and Discord premium slots, use the `source` option of `/premium addpremium` to pick which one to use.
+
+!> Only the person who marked a server as premium can remove it. Removing premium also removes the server's custom bot avatar and banner, and turns its temporary reaction roles into normal ones.
+
+If you don’t have access to the server where you used your premium, simply use the `/premium listpremium` command to list the server IDs where you have premium, and then you can use the `/premium removepremium` command to remove it from that server.
 
 ### The bot says I do not have the required permissions to assign that role. {docsify-ignore}
 
@@ -77,7 +80,7 @@ This is because the embed title cannot show any mentions. Mentions are only poss
 
 ### Sometimes edit and deleted messages are not logged. Why? {docsify-ignore}
 
-Carl-bot will only log edited/deleted messages if the message is being updated within 1 hour from when the messages were sent. If it is longer than that, the bot does not log the original messages anymore.
+Carl-bot only remembers a message's original content for a limited time: 1 hour after it was sent, or 12 hours on [Premium](https://carl.gg/get-premium) servers. Once a message has been edited, the edited content is remembered for 30 minutes. If a message is edited or deleted after that, the bot can no longer log the original content.
 
 ### Users can still talk after being muted. Why? {docsify-ignore}
 
