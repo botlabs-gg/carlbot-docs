@@ -27,6 +27,6 @@ No, Tags will continue to work as normal. There will be no changes to Tags and h
 No, mention commands (e.g., `@Carl-bot ban`) will continue to work as normal. You can still use them to trigger commands, but we recommend switching to Slash Commands for a better experience.
 
 **I can't see Carl-bot's slash commands. How do I fix this?**
-If the commands aren't showing up, make sure you users have the **Use Application Commands** permission enabled. If it's still not working, re-invite Carl-bot using the official invite link on the dashboard to refresh its integration permissions.
+If the commands aren't showing up, make sure your users have the **Use Application Commands** permission enabled. If it's still not working, re-invite Carl-bot using the official invite link on the dashboard to refresh its integration permissions.
 
 ?> **Need more help?** Join our [support server.](https://discord.gg/S2ZkBTnd8X) for any further queries regarding this transition.

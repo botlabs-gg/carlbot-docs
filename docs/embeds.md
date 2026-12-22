@@ -10,8 +10,8 @@
 | ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
 | **embed create** \<color> \<text> [channel]<br><span class="user-permissions">Manage Server</span>           | `/embed create FF0000 Title \| Description #welcome` | Creates a simple embed with color, title and description.                                                 |
 | **embed edit** \<message id> \<text><br><span class="user-permissions">Manage Server</span>                  | `/embed edit 32538901190123 Title \| Description`    | Edits an embed sent by the bot in a message.                                                              |
-| **embed custom** \<JSON> [channel]<br><span class="user-permissions">Manage Server</span>                    | `/embed custom #welcome`                             | Creates a fully customized embed. Also accepts a Pastebin link.                                           |
-| **embed editcustom** \<message id> \<JSON> \<channel><br><span class="user-permissions">Manage Server</span> | `/embed editcustom 31203123191 #welcome`             | Edits any embed the bot has posted using the JSON or JSON source that follows the message ID and channel. |
+| **embed custom** \<JSON> [channel]<br><span class="user-permissions">Manage Server</span>                    | `/embed custom {"title": "Hello"} #welcome`        | Creates a fully customized embed. Also accepts a Pastebin link.                                           |
+| **embed editcustom** \<message id> \<JSON> [channel]<br><span class="user-permissions">Manage Server</span> | `/embed editcustom 31203123191 {"title": "Hello"} #welcome` | Edits any embed the bot has posted using the JSON or Pastebin link. Give the channel if the message is in a different channel. |
 | **embed source** \<message id> [channel]                                                                     | `/embed source 9312838121123 #welcome`               | Gets the raw JSON from an embed.                                                                          |
 | **embed unhide** \<message_id> [channel]<br><span class="user-permissions">Manage Server</span>              | `/embed unhide 123456789`                            | Unhides a previously closed embed.                                                                        |
 
@@ -21,8 +21,8 @@
 | -------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
 | **embed** [channel] \<color> \<title> \| \<description><br><span class="user-permissions">Manage Server</span> | `@Carl-bot embed #welcome FF0000 Title \| Description`    | Creates a simple embed with color, title and description.                                                 |
 | **editembed** \<message id> \<title> \| \<description><br><span class="user-permissions">Manage Server</span>  | `@Carl-bot editembed 32538901190123 Title \| Description` | Edits an embed sent by the bot in a message.                                                              |
-| **cembed** [channel] \<JSON><br><span class="user-permissions">Manage Server</span>                            | `@Carl-bot cembed #welcome`                               | Creates a fully customized embed. Also accepts a Pastebin link.                                           |
-| **ecembed** \<message id> \<channel> \<JSON><br><span class="user-permissions">Manage Server</span>            | `@Carl-bot ecembed 31203123191 #welcome`                  | Edits any embed the bot has posted using the JSON or JSON source that follows the message ID and channel. |
+| **cembed** [channel] \<JSON><br><span class="user-permissions">Manage Server</span>                            | `@Carl-bot cembed #welcome {"title": "Hello"}`          | Creates a fully customized embed. Also accepts a Pastebin link.                                           |
+| **ecembed** \<message id> [channel] \<JSON><br><span class="user-permissions">Manage Server</span>            | `@Carl-bot ecembed 31203123191 #welcome {"title": "Hello"}` | Edits any embed the bot has posted using the JSON or Pastebin link that follows the message ID and channel. |
 | **embedsource** \<message id> [channel]                                                                        | `@Carl-bot embedsource 9312838121123 #welcome`            | Gets the raw JSON from an embed.                                                                          |
 | **embedunhide** \<message_id> [channel]<br><span class="user-permissions">Manage Server</span>                 | `@Carl-bot embedunhide 123456789`                         | Unhides a previously closed embed.                                                                        |
 
@@ -30,7 +30,7 @@
 
 ## Embed Builder
 
-!["Embed Builder"](_images/embed_builder.png ":size=75%")
+![The dashboard embed builder: input fields for author icon, name, title, URLs, description, two inline fields, image, thumbnail, footer and timestamp on the left, with a live preview of the resulting Carl-bot embed on the right.](_images/embed_builder.png ":size=75%")
 
 > `I` = Icon URL
 > `T` = Thumbnail URL
@@ -61,5 +61,5 @@ Editing complex embeds can be daunting to users unfamiliar with JSON. Follow the
 2. Paste the JSON into the embed builder on the [Dashboard](https://carl.gg) (on the top-right where it says **Raw JSON**) then click **Apply**.
 3. Make your edits in the embed builder.
 4. Click the **Copy to clipboard** button on the right side of the builder to copy the JSON for your edited embed.
-5. If the JSON is longer than what Discord allows you to put into the text box, paste the raw JSON into a site like [Pastebin](https://pastebin.com) or [Starbin](https://starb.in).
-6. Use the `/embed editcustom` command to update your embed by using the JSON, or Pastebin/Starb.in link.
+5. If the JSON is longer than what Discord allows you to put into the text box, paste the raw JSON into [Pastebin](https://pastebin.com). Only Pastebin links are supported.
+6. Use the `/embed editcustom` command to update your embed by using the JSON or the Pastebin link.
